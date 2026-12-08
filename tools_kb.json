@@ -1,0 +1,227 @@
+{
+    "nmap": {
+        "description": "Network discovery and service inventory tool.",
+        "category": "network",
+        "documentation": "https://nmap.org/book/man.html",
+        "binary": "/sbin/nmap",
+        "package": "Unknown",
+        "manual_available": true,
+        "checked_at": "2026-12-06T23:19:59",
+        "source": "Local system inspection"
+    },
+    "bettercap": {
+        "description": "Network security testing framework.",
+        "category": "network-security",
+        "documentation": "https://www.bettercap.org/",
+        "binary": "/sbin/bettercap",
+        "package": "Unknown",
+        "manual_available": false,
+        "checked_at": "2026-12-05T22:19:09",
+        "source": "Local system inspection"
+    },
+    "ettercap": {
+        "description": "Network traffic analysis and security testing tool.",
+        "category": "network-security",
+        "documentation": "https://www.ettercap-project.org/"
+    },
+    "wireshark": {
+        "binary": "/sbin/wireshark",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "Henüz açıklama kaydedilmedi.",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T22:54:34",
+        "source": "Local system inspection"
+    },
+    "gobuster": {
+        "binary": "/sbin/gobuster",
+        "package": "Unknown",
+        "manual_available": false,
+        "description": "Henüz açıklama kaydedilmedi.",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-05T20:12:50",
+        "source": "Local system inspection"
+    },
+    "nikto": {
+        "binary": "/sbin/nikto",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "Henüz açıklama kaydedilmedi.",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-05T20:12:52",
+        "source": "Local system inspection"
+    },
+    "dirb": {
+        "binary": "/sbin/dirb",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "Henüz açıklama kaydedilmedi.",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-05T20:12:54",
+        "source": "Local system inspection"
+    },
+    "tshark": {
+        "binary": "/sbin/tshark",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-05T23:04:21",
+        "source": "Local system inspection"
+    },
+    "tcpdump": {
+        "binary": "/sbin/tcpdump",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T22:54:32",
+        "source": "Local system inspection"
+    },
+    "aircrack-ng": {
+        "binary": "/sbin/aircrack-ng",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T22:56:42",
+        "source": "Local system inspection"
+    },
+    "wpa_cli": {
+        "binary": "/sbin/wpa_cli",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T19:31:39",
+        "source": "Local system inspection"
+    },
+    "wpa_supplicant": {
+        "binary": "/sbin/wpa_supplicant",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T19:31:42",
+        "source": "Local system inspection"
+    },
+    "hashcat": {
+        "binary": "/sbin/hashcat",
+        "package": "Unknown",
+        "manual_available": false,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T19:31:44",
+        "source": "Local system inspection"
+    },
+    "python": {
+        "binary": "/sbin/python",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T22:37:45",
+        "source": "Local system inspection"
+    },
+    "airmon-ng": {
+        "binary": "/sbin/airmon-ng",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:16:16",
+        "source": "Local system inspection"
+    },
+    "git": {
+        "binary": "/sbin/git",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:11:10",
+        "source": "Local system inspection"
+    },
+    "docker": {
+        "binary": "/sbin/docker",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:11:12",
+        "source": "Local system inspection"
+    },
+    "ssh": {
+        "binary": "/sbin/ssh",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:11:14",
+        "source": "Local system inspection"
+    },
+    "wifite": {
+        "binary": "/sbin/wifite",
+        "package": "Unknown",
+        "manual_available": false,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:16:14",
+        "source": "Local system inspection"
+    },
+    "iw": {
+        "binary": "/sbin/iw",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-06T23:23:05",
+        "source": "Local system inspection"
+    },
+    "bash": {
+        "binary": "/sbin/bash",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-07T22:36:25",
+        "source": "Local system inspection"
+    },
+    "grep": {
+        "binary": "/sbin/grep",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-07T22:36:28",
+        "source": "Local system inspection"
+    },
+    "sed": {
+        "binary": "/sbin/sed",
+        "package": "Unknown",
+        "manual_available": true,
+        "description": "",
+        "category": "unknown",
+        "documentation": "",
+        "checked_at": "2026-12-07T22:36:33",
+        "source": "Local system inspection"
+    }
+}
