@@ -1,10 +1,10 @@
-Markdown
-
 # NEXUS v0.9.0
 
-Local CLI AI assistant for Linux powered by **Ollama**. It discovers local tools, reads documentation, manages notes, executes approved commands via `tmux`, and supports backed-up self-code updates.
+**Local CLI AI Assistant for Linux powered by Ollama.**
 
-**Ollama** tabanlı yerel Linux terminal asistanı. Yerel araçları keşfeder, dokümantasyon okur, not alır, kullanıcı onayıyla `tmux` üzerinden komut çalıştırır ve yedek alarak kendi kodunu güncelleyebilir.
+Ollama tabanlı yerel Linux terminal asistanı. Yerel araçları keşfeder, dokümantasyon inceler, dosyaları okur, notlar kaydeder, kullanıcı onayıyla `tmux` üzerinden komut çalıştırır ve yedek alarak kendi kaynak kodunu güncelleyebilir.
+
+**Current response language: Turkish only / Şu an yalnızca Türkçe yanıt verir.**
 
 ---
 
@@ -36,50 +36,209 @@ Local CLI AI assistant for Linux powered by **Ollama**. It discovers local tools
 
 ## Features / Özellikler
 
-- **Local LLM Engine:** Runs offline via Ollama (`http://127.0.0.1:11434`) with switchable model profiles (`default`, `study`, `fast`, `general`).
-- **Approval-Based Shell:** Sends commands to a dedicated `tmux` session (`nexus-shell`) only after explicit confirmation.
-- **Tool Discovery & KB:** Scans `PATH` executables, checks `pacman` package ownership, and stores metadata in `tools_kb.json`.
-- **File & Note Tools:** Reads local files, searches text with context, and saves notes under `nexus_notes/`.
+- **Local LLM Engine:** Runs locally through Ollama. No external AI API key required.
+- **Approval-Based Shell:** Executes commands inside a dedicated `tmux` session (`nexus-shell`) after user confirmation.
+- **Tool Discovery:** Scans executable files in `PATH` and discovers installed tools.
+- **Package Inspection:** Checks package ownership through `pacman`.
+- **Local Knowledge Base:** Stores tool information and metadata in `tools_kb.json`.
+- **File Reader:** Reads local text and source-code files.
+- **File Search:** Searches files and returns matching lines with surrounding context.
+- **Notes Manager:** Saves local notes in `nexus_notes/`.
+- **Self-Modification:** Updates its own source code after syntax validation, backup creation and user approval.
+- **Model Profiles:** Supports switching between configured Ollama models.
+
+### Language / Dil
+
+NEXUS currently responds only in Turkish.
+
+The README and interface documentation are bilingual, but the AI response language is fixed through `SYSTEM_PROMPT` in the Python source code.
 
 ---
 
 ## Requirements / Gereksinimler
 
-- Linux (Arch / BlackArch recommended for `pacman` integration)
-- Python 3.10+ (standard library only, no external `pip` packages)
-- [Ollama](https://ollama.com/) running locally
-- `tmux` and a supported terminal emulator (`konsole`, `kitty`, `alacritty`, `xfce4-terminal`, `xterm`, or `NEXUS_TERMINAL`)
+- Linux (Arch Linux / BlackArch recommended)
+- Python 3.10+
+- Ollama
+- tmux
+- A supported terminal emulator (`konsole`, `kitty`, `alacritty`, `xfce4-terminal`, `xterm`)
+
+No external Python packages are required. NEXUS uses Python's standard library.
+
+---
+
+## Installation / Kurulum
+
+### 1. Install Ollama / Ollama Kurulumu
+
+Ollama is required to run local language models.
+
+On Linux, install it using the official installer:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Check the installation:
+
+```bash
+ollama --version
+```
+
+Start the Ollama service if it is not already running:
+
+```bash
+sudo systemctl enable --now ollama
+```
+
+Check whether Ollama is available:
+
+```bash
+ollama list
+```
+
+Official website: https://ollama.com/
+
+### 2. Download a Model / Model İndirme
+
+NEXUS uses `qwen3.5:4b` as its default model.
+
+Download it with:
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+Check installed models:
+
+```bash
+ollama list
+```
+
+**Important:** The model must be installed locally before NEXUS can use it.
+
+### 3. Install Dependencies / Bağımlılıklar
+
+On Arch Linux / BlackArch:
+
+```bash
+sudo pacman -S tmux python
+```
+
+### 4. Clone Repository / Depoyu İndir
+
+```bash
+git clone https://github.com/<USERNAME>/<REPO>.git
+cd <REPO>
+```
+
+### 5. Run NEXUS / Çalıştır
+
+```bash
+python3 main.py
+```
+
+---
+
+## Changing the AI Model / Yapay Zeka Modelini Değiştirme
+
+NEXUS uses Ollama models installed on the local system.
+
+To use a different model, first download it:
+
+```bash
+ollama pull MODEL_NAME
+```
+
+For example:
+
+```bash
+ollama pull gemma3:4b
+```
+
+Then open `main.py` and find the model configuration:
+
+```python
+MODEL = os.getenv("NEXUS_MODEL", "qwen3.5:4b")
+```
+
+Change the default model:
+
+```python
+MODEL = os.getenv("NEXUS_MODEL", "gemma3:4b")
+```
+
+You can also change the model profiles in `MODEL_PROFILES`:
+
+```python
+MODEL_PROFILES = {
+    "default": os.getenv("NEXUS_MODEL", "gemma3:4b"),
+    "study": "qwen2.5-coder:7b",
+    "fast": "qwen2.5:3b",
+    "general": "gemma3:4b",
+}
+```
+
+Make sure the models you configure are installed through Ollama.
+
+**Alternative / Alternatif:**
+
+You can override the default model without editing the source code:
+
+```bash
+NEXUS_MODEL=gemma3:4b python3 main.py
+```
 
 ---
 
 ## Usage / Kullanım
 
+Start NEXUS:
+
 ```bash
-git clone [https://github.com/](https://github.com/)<USERNAME>/<REPO>.git
-cd <REPO>
+python3 main.py
+```
 
-ollama pull qwen3.5:4b
-python3 nexus.py
+### Commands / Komutlar
 
-Commands / Komutlar
+| Command | Description / Açıklama |
+|---|---|
+| `/help` | Show available commands / Komutları gösterir |
+| `/paste` | Multi-line input mode / Çok satırlı giriş modu |
+| `/status` | Show system and model status / Sistem durumunu gösterir |
+| `/discover` | Discover installed tools / Araçları keşfeder |
+| `/tools` | List saved tools / Kayıtlı araçları listeler |
+| `/model` | Show active model and profiles / Aktif modeli gösterir |
+| `/model default` | Switch model profile / Model profilini değiştirir |
+| `/model MODEL_NAME` | Switch to an installed model / Kurulu modele geçer |
+| `/clear` | Reset conversation history / Sohbet geçmişini sıfırlar |
+| `/exit` | Exit NEXUS / Çıkış yapar |
 
-    /help — Show available commands / Komut listesini gösterir
+---
 
-    /paste — Multi-line input mode (type END to finish) / Çok satırlı giriş modu (END ile biter)
+## Project Structure / Proje Yapısı
 
-    /status — Show system, model, and path status / Sistem ve model durumunu gösterir
+```text
+NEXUS/
+├── main.py
+├── tools_kb.json
+├── nexus_notes/
+└── nexus_backups/
+```
 
-    /discover — Scan PATH and save tools to KB / Araçları tarar ve KB'ye kaydeder
+- `main.py`: Main application source code.
+- `tools_kb.json`: Local tool knowledge base.
+- `nexus_notes/`: Saved notes.
+- `nexus_backups/`: Automatic source-code backups.
 
-    /tools — List saved tools / Kayıtlı araçları listeler
+---
 
-    /model [name|profile] — View or switch active model / Modeli gösterir veya değiştirir
-
-    /clear — Reset conversation history / Sohbet geçmişini sıfırlar
-
-    /exit — Exit NEXUS / Çıkış yapar
-
-Disclaimer / Sorumluluk Reddi
+## Disclaimer / Sorumluluk Reddi
 
 Provided as-is for educational and personal use. The user is solely responsible for any commands approved and executed.
+
 Eğitim ve kişisel kullanım amacıyla olduğu gibi sunulmaktadır. Onaylanan ve çalıştırılan tüm komutların sorumluluğu kullanıcıya aittir.
+
+---
+
+**NEXUS v0.9.0 — Local Intelligence. Local Control.**
