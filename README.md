@@ -11,10 +11,10 @@ Local CLI AI assistant for Linux powered by **Ollama**. It discovers local tools
 ## Screenshots / Ekran Görüntüleri
 
 ### Main Screen / Ana Ekran
-![NEXUS Main Screen](screenshots/main.png)
+![NEXUS Main Screen](screenshots/main1.png)
 
 ### Command Execution in Terminal / Terminalde Komut Çalıştırma
-![NEXUS Terminal Execution](screenshots/terminal-command.png)
+![NEXUS Terminal Execution](screenshots/main2.png)
 
 ---
 
